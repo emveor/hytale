@@ -18,6 +18,7 @@ public class ExampleCommand extends AbstractCommand {
     @Override
     protected CompletableFuture<Void> execute(@Nonnull CommandContext context) {
         context.sendMessage(Message.raw("Hello from ExampleCommand!"));
+
         return CompletableFuture.completedFuture(null);
     }
 

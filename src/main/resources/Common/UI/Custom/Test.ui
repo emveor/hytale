@@ -1,0 +1,40 @@
+@MyTex = PatchStyle(TexturePath: "ui.png");
+Group {
+  LayoutMode: Left;
+  Group #MyPanel {
+    Background: @MyTex;
+    Anchor: (Width: 160, Height: 240);
+    LayoutMode: Top;
+    Label #MyLabel {
+          Style: (FontSize: 24, Alignment: Center);
+          Anchor: (Top: 20);
+          Text: "Stats";
+          Padding: (Full: 10);
+        }
+        Label #MyLabel1 {
+                      Style: (FontSize: 14, Alignment: Center);
+
+                      Text: "Magic Level";
+                      Padding: (Full: 2);
+                    }
+        Label #MyLabel2 {
+                              Style: (FontSize: 14, Alignment: Center);
+
+                              Text: "Magic Level";
+                              Padding: (Full: 2);
+                            }
+        Label #MyLabel3 {
+                              Style: (FontSize: 14, Alignment: Center);
+
+                              Text: "Magic Level";
+                              Padding: (Full: 2);
+                            }
+        Label #MyLabel4 {
+                              Style: (FontSize: 14, Alignment: Center);
+
+                              Text: "Magic Level";
+                              Padding: (Full: 2);
+                            }
+
+  }
+}
