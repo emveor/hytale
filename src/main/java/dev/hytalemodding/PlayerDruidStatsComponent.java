@@ -6,8 +6,20 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Component;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import javax.annotation.Nullable;
+
+/*
+
+import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.KeyedCodec;
+import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.component.Component;
+import com.hypixel.hytale.component.ComponentType;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 import javax.annotation.Nullable;
+
+*/
 
 public class PlayerDruidStatsComponent implements Component<EntityStore> {
 
@@ -17,7 +29,33 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
     private int SpeedLvl;
     private int HealthLvl;
     private int MagicLevel;
-    private static ComponentType<EntityStore, PlayerDruidStatsComponent> type;
+    private static ComponentType<EntityStore, PlayerDruidStatsComponent> type = new ComponentType<EntityStore, PlayerDruidStatsComponent>();
+
+    public static ComponentType<EntityStore, PlayerDruidStatsComponent> getComponentType()
+    {
+        if (type == null) throw new IllegalStateException("FlyComponent not registered! Call setup() first.");
+        return type;
+    }
+    public static void setComponentType(ComponentType<EntityStore, PlayerDruidStatsComponent> type) { PlayerDruidStatsComponent.type = type; }
+
+    public int getValue()
+    {
+        return Level;
+    }
+
+
+    /*
+    public static void setComponentType(ComponentType<EntityStore, PlayerDruidStatsComponent> SetType){
+        type = SetType;
+    }
+
+
+
+
+
+ */
+
+
 
     public PlayerDruidStatsComponent()
     {
@@ -36,7 +74,7 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
         this.SpeedLvl= other.SpeedLvl;
         this.HealthLvl= other.HealthLvl;
         this.MagicLevel= other.MagicLevel;
-
+        type= new ComponentType<EntityStore, PlayerDruidStatsComponent>();
     }
 
     @Nullable
@@ -45,12 +83,11 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
         return new PlayerDruidStatsComponent(this);
     }
 
-    public static ComponentType<EntityStore,PlayerDruidStatsComponent> getComponentType(){
-        return type;
-    }
 
 
-    public  static  final BuilderCodec<PlayerDruidStatsComponent> CODEC= BuilderCodec.<PlayerDruidStatsComponent>builder(PlayerDruidStatsComponent.class, PlayerDruidStatsComponent::new)
+    public  static  final BuilderCodec<PlayerDruidStatsComponent> CODEC= BuilderCodec
+            .builder(PlayerDruidStatsComponent.class, PlayerDruidStatsComponent::new)
+            //.<PlayerDruidStatsComponent>builder(PlayerDruidStatsComponent.class, PlayerDruidStatsComponent::new)
 
             .append(
                     new KeyedCodec<Integer>("Experience", Codec.INTEGER),
