@@ -19,6 +19,8 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
+import static com.hypixel.hytale.server.npc.asset.builder.InstructionType.Component;
+
 public class ExampleCommand extends AbstractPlayerCommand {
 
     public ExampleCommand() {
@@ -30,11 +32,15 @@ public class ExampleCommand extends AbstractPlayerCommand {
         Player player = (Player)store.getComponent(ref, Player.getComponentType()); //store.getComponent(ref, Player.getComponentType());
 
         assert player != null;
+        if(null == store.getComponent(ref,PlayerDruidStatsComponent.getComponentType()))
+        {
+            PlayerDruidStatsComponent druidStats = new PlayerDruidStatsComponent();
+            store.addComponent(ref, PlayerDruidStatsComponent.getComponentType(), druidStats);
+            playerRef.sendMessage(Message.raw("DRUID STATS SET!"));
+        }else {
+            playerRef.sendMessage(Message.raw("IT ALREADY EXISTS!"));
+        }
 
-        PlayerDruidStatsComponent druidStats = new PlayerDruidStatsComponent();
-        store.addComponent(ref, PlayerDruidStatsComponent.getComponentType(), druidStats);
-        playerRef.sendMessage(Message.raw("DRUID STATS SET!"));
-        //return CompletableFuture.completedFuture(null);
     }
 
 
