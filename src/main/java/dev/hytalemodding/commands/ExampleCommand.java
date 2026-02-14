@@ -2,7 +2,6 @@ package dev.hytalemodding.commands;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.command.system.AbstractCommand;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -10,16 +9,8 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import dev.hytalemodding.PlayerDruidStatsComponent;
+import dev.hytalemodding.Components.PlayerDruidStatsComponent;
 import org.checkerframework.checker.nullness.compatqual.NonNullDecl;
-import org.checkerframework.checker.nullness.compatqual.NullableDecl;
-
-
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-import java.util.concurrent.CompletableFuture;
-
-import static com.hypixel.hytale.server.npc.asset.builder.InstructionType.Component;
 
 public class ExampleCommand extends AbstractPlayerCommand {
 
@@ -38,7 +29,8 @@ public class ExampleCommand extends AbstractPlayerCommand {
             store.addComponent(ref, PlayerDruidStatsComponent.getComponentType(), druidStats);
             playerRef.sendMessage(Message.raw("DRUID STATS SET!"));
         }else {
-            playerRef.sendMessage(Message.raw("IT ALREADY EXISTS!"));
+            int lvl= store.getComponent(ref,PlayerDruidStatsComponent.getComponentType()).getLvl();
+            playerRef.sendMessage(Message.raw("IT ALREADY EXISTS! "+ lvl));
         }
 
     }

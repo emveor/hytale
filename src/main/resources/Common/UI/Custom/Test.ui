@@ -14,27 +14,34 @@ Group {
         Label #MyLabel1 {
                       Style: (FontSize: 14, Alignment: Center);
 
-                      Text: "Magic Level";
+                      Text: "Exp:";
                       Padding: (Full: 2);
                     }
         Label #MyLabel2 {
                               Style: (FontSize: 14, Alignment: Center);
 
-                              Text: "Magic Level";
+                              Text: "Lvl:";
                               Padding: (Full: 2);
                             }
         Label #MyLabel3 {
                               Style: (FontSize: 14, Alignment: Center);
 
-                              Text: "Magic Level";
+                              Text: "Spd:";
                               Padding: (Full: 2);
                             }
         Label #MyLabel4 {
-                              Style: (FontSize: 14, Alignment: Center);
+                                      Style: (FontSize: 14, Alignment: Center);
 
-                              Text: "Magic Level";
-                              Padding: (Full: 2);
-                            }
+                                      Text: "HLvl";
+                                      Padding: (Full: 2);
+                                    }
+                                            Label #MyLabel4 {
+                                                                          Style: (FontSize: 14, Alignment: Center);
+
+                                                                          Text: "Mlvl";
+                                                                          Padding: (Full: 2);
+                                                                        }
+
 
   }
 }
