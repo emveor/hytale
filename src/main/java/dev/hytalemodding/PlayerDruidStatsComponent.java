@@ -17,7 +17,7 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
     private int SpeedLvl;
     private int HealthLvl;
     private int MagicLevel;
-    private static ComponentType<EntityStore, PlayerDruidStatsComponent> type;
+    public static PlayerDruidStatsComponent type;
 
     public PlayerDruidStatsComponent()
     {
@@ -26,7 +26,12 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
         this.SpeedLvl=1;
         this.HealthLvl=1;
         this.MagicLevel=0;
-        type= new ComponentType<EntityStore, PlayerDruidStatsComponent>();
+
+    }
+
+    public static ComponentType<EntityStore, PlayerDruidStatsComponent> getComponentType()
+    {
+        return ExamplePlugin.getInstance().getPlayerDruidStatsComponentType();
     }
 
     public PlayerDruidStatsComponent(PlayerDruidStatsComponent other)
@@ -45,9 +50,9 @@ public class PlayerDruidStatsComponent implements Component<EntityStore> {
         return new PlayerDruidStatsComponent(this);
     }
 
-    public static ComponentType<EntityStore,PlayerDruidStatsComponent> getComponentType(){
-        return type;
-    }
+    //public static ComponentType<EntityStore,PlayerDruidStatsComponent> getComponentType(){
+    //    return ExamplePlugin.getInstance().getPlayerDruidStatsComponentType();
+    //}
 
 
     public  static  final BuilderCodec<PlayerDruidStatsComponent> CODEC= BuilderCodec.<PlayerDruidStatsComponent>builder(PlayerDruidStatsComponent.class, PlayerDruidStatsComponent::new)

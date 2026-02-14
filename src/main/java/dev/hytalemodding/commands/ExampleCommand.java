@@ -21,13 +21,16 @@ import java.util.concurrent.CompletableFuture;
 
 public class ExampleCommand extends AbstractPlayerCommand {
 
-    public ExampleCommand(String name, String description) {
-        super(name, description);
+    public ExampleCommand() {
+        super("example", "An example command");
     }
 
     @Override
     protected void execute(@NonNullDecl CommandContext commandContext, @NonNullDecl Store<EntityStore> store, @NonNullDecl Ref<EntityStore> ref, @NonNullDecl PlayerRef playerRef, @NonNullDecl World world) {
-        Player player = store.getComponent(ref, Player.getComponentType());
+        Player player = (Player)store.getComponent(ref, Player.getComponentType()); //store.getComponent(ref, Player.getComponentType());
+
+        assert player != null;
+
         PlayerDruidStatsComponent druidStats = new PlayerDruidStatsComponent();
         store.addComponent(ref, PlayerDruidStatsComponent.getComponentType(), druidStats);
         playerRef.sendMessage(Message.raw("DRUID STATS SET!"));
